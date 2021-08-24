@@ -25,6 +25,7 @@ SMTP를 사용하여 대용량 메일을 보낼 시 많은 리소스를 사용
 
 #### 카프카 사용 이유
 
+#### 구현상태
 
 ### RabbitMQ
  - 구성이 쉽다. 
@@ -65,7 +66,8 @@ SMTP를 사용하여 대용량 메일을 보낼 시 많은 리소스를 사용
  
 ## Kafka
 - Pub-Sub(Producer,Consumer) 모델
-![카프카 구조](https://gitlab.com/bourbonkk/redteam/-/wikis/uploads/4dcbadea35dfc4a40be28a9234344d48/kafka_design.jpg)
+<p align="center"><img src="./img/kafka_design.jpg" alt="kafka_design" width="600px" height="400px" /></p>
+
 - 카프카의 구성요소 및 특징
    - **Producer(publisher)**: Kafka Topic에 데이터를 쓰는 측 (consumer와 사호 존재 여부를 모른다.)
    - **Consumer(subscriber)** : Kafka Topic에서 데이터를 읽고 처리하는 측
@@ -79,8 +81,7 @@ SMTP를 사용하여 대용량 메일을 보낼 시 많은 리소스를 사용
    - **retention** :    
    Kafka의 데이터 보관 주기 설정.   
    기본적으로 7일 설정.   
-   카프카의 특징으로 메모리가 아닌 디스크에 메시지를 저장하고 유지.   
- consumer가 메시지를 읽어가면 바로 삭제하지 않고 일정기간 데이터를 유지할 수 있고 이러한 설정을 할 수 있다.   
+   카프카의 특징으로 메모리가 아닌 디스크에 메시지를 저장하고 유지. consumer가 메시지를 읽어가면 바로 삭제하지 않고 일정기간 데이터를 유지한다. 이 설정을 할 수 있다.   
    cf) 디스크에 데이터를 쓰기 때문에 느리다 => 기존의 디스크 사용법과 달리 특정 영역의 디스크에 순차적으로 쓰기 때문에 읽어가는 영역의 범위가 확 줄어 속도 조금 빨라짐   
    또한 무조건 데이터를 디시크에 쓴다기 보다는 vm메모리의 일부를 페이지 캐싱으로 사용하기 때문에 속도가 빠르다.
 
@@ -110,24 +111,47 @@ Producer 객체가 많을수록 Kafka Broker Server와의 Connection만 많이 �
 애플리케이션 내의 thread들이 하나의 Producer 객체를 공유하여   
 한 번의 new로 메모리 낭비를 줄이고, 하나의 객체만 사용하므로 (DBCP와 비슷하게?)Connection 성능을 높일 수 있다.  
 
-# 좀 더 알아보기
+# 해야할 일
 - 데이터를 디스크에 저장하는데도 빠른 이유와 이에 대한 이유 중 vm메모리의 일부를 페이지 캐싱으로 사용하기에 속도가 빠르다는 게 어떤 의미인지 명확히 찾아보기
 - zookeeper에 대해 알아보기
+- **싱글톤, thread-safe 따로 정리하기**
+- spring boot-kafka: offset, group_id 설정에 대한 공부
    
 ### 참고자료
 - 메시지 큐 개념과 설명, RabbitMQ vs Kafka   
 https://ellune.tistory.com/29
 
 - 카프카 구성요소, 동작원리   
-     - https://medium.com/@umanking/%EC%B9%B4%ED%94%84%EC%B9%B4%EC%97%90-%EB%8C%80%ED%95%B4%EC%84%9C-%EC%9D%B4%EC%95%BC%EA%B8%B0-%ED%95%98%EA%B8%B0%EC%A0%84%EC%97%90-%EB%A8%BC%EC%A0%80-data%EC%97%90-%EB%8C%80%ED%95%B4%EC%84%9C-%EC%9D%B4%EC%95%BC%EA%B8%B0%ED%95%B4%EB%B3%B4%EC%9E%90-d2e3ca2f3c2    
-    - https://engkimbs.tistory.com/691   
-    - https://epicdevs.com/17   
+https://medium.com/@umanking/%EC%B9%B4%ED%94%84%EC%B9%B4%EC%97%90-%EB%8C%80%ED%95%B4%EC%84%9C-%EC%9D%B4%EC%95%BC%EA%B8%B0-%ED%95%98%EA%B8%B0%EC%A0%84%EC%97%90-%EB%A8%BC%EC%A0%80-data%EC%97%90-%EB%8C%80%ED%95%B4%EC%84%9C-%EC%9D%B4%EC%95%BC%EA%B8%B0%ED%95%B4%EB%B3%B4%EC%9E%90-d2e3ca2f3c2    
+https://engkimbs.tistory.com/691   
+https://epicdevs.com/17   
 
-- kafka Producer 생성과 설명(코드)   
+- kafka Producer 생성과 설명(코드) & Thread-safe, Singleton   
 https://leeyh0216.github.io/2020-05-03/kafka_producer
-
+   
 - kafka가 데이터를 저장하는 방식retention      
 https://gunju-ko.github.io/kafka/2019/03/16/%EC%B9%B4%ED%94%84%EC%B9%B4%EA%B0%80%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%A5%BC%EC%A0%80%EC%9E%A5%ED%95%98%EB%8A%94%EB%B0%A9%EB%B2%95.html
 
+- 윈도우 콘솔 카프카 실행   
+https://cookiethecat2020.blogspot.com/2020/03/blog-post.html
+
 - Kafka 공식사이트   
 https://kafka.apache.org/intro
+
+- 싱글톤, thread-safe하게 만드는 방법(java)
+https://jeong-pro.tistory.com/86
+
+- thread safe   
+https://gompangs.tistory.com/entry/OS-Thread-Safe%EB%9E%80
+
+
+--- 
+
+- 스프링 공식문서: 실제 적용 코드(여러 참고 자료)      
+https://docs.spring.io/spring-kafka/docs/2.3.13.RELEASE/reference/html/#even-quicker-with-spring-boot
+
+- 카프카, 스프링부트 연동: config, produecerConfig, producer(비동기로 메시지 consume시 코드), consumerConfig, consumer 직접 구현   
+https://seungwoo0429.tistory.com/m/29
+
+- 카프카, 스프링부트 연동: config = application.properties로 구현, proudcer, conusmer 구현 (간단, 간단한 프로세스인 프로젝트에 적합)   
+https://victorydntmd.tistory.com/348
