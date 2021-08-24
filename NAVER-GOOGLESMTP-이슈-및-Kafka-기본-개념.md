@@ -59,7 +59,7 @@ SMTP를 사용하여 대용량 메일을 보낼 시 많은 리소스를 사용
  
 ## Kafka
 - Pub-Sub(Producer,Consumer) 모델
-![카프카 구조](file:///C:/Users/Admin/Desktop/Kafka_architecture.PNG)
+![카프카 구조](https://gitlab.com/bourbonkk/redteam/-/wikis/uploads/4dcbadea35dfc4a40be28a9234344d48/kafka_design.jpg)
 - 카프카의 구성요소 및 특징
    - **Producer(publisher)**: Kafka Topic에 데이터를 쓰는 측 (consumer와 사호 존재 여부를 모른다.)
    - **Consumer(subscriber)** : Kafka Topic에서 데이터를 읽고 처리하는 측
