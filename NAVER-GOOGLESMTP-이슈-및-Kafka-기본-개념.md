@@ -66,7 +66,7 @@ SMTP를 사용하여 대용량 메일을 보낼 시 많은 리소스를 사용
  
 ## Kafka
 - Pub-Sub(Producer,Consumer) 모델
-<p align="center"><img src="./img/kafka_design.jpg" alt="kafka_design" width="600px" height="400px" /></p>
+<p align="center"><img src="https://github.com/kimkc/Study/blob/main/backend/img/kafka_design.jpg" width="600px" height="400px" /></p>
 
 - 카프카의 구성요소 및 특징
    - **Producer(publisher)**: Kafka Topic에 데이터를 쓰는 측 (consumer와 사호 존재 여부를 모른다.)
